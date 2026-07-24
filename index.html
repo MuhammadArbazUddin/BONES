@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<!-- ============ TITLE PAGE ============ -->
+<main id="view-title" class="view view--title">
+  <div class="title-cover" id="title-cover"></div>
+  <div class="title-scrim"></div>
+
+  <div class="title-content">
+    <h1 id="comic-title" class="title-name"></h1>
+    <p id="comic-tagline" class="title-tagline"></p>
+    <p id="comic-author" class="title-author"></p>
+
+    <button id="btn-start" class="btn btn--accent btn--large">Start reading</button>
+
+    <ul id="chapter-list" class="chapter-list"></ul>
+  </div>
+</main>
+
+<!-- ============ READER VIEW ============ -->
+<section id="view-reader" class="view view--reader hidden" data-view="reader">
+
+  <div id="reader-stage" class="reader-stage" data-mode="vertical">
+    <div id="reader-vertical" class="reader-vertical"></div>
+
+    <div id="reader-horizontal" class="reader-horizontal hidden">
+      <button id="btn-prev-page" class="page-nav page-nav--prev" aria-label="Previous page">‹</button>
+      <div class="reader-horizontal__frame">
+        <img id="horizontal-img" src="" alt="Comic page" draggable="false" />
+      </div>
+      <button id="btn-next-page" class="page-nav page-nav--next" aria-label="Next page">›</button>
+    </div>
+  </div>
+
+  <div id="reader-toolbar" class="toolbar">
+    <button id="btn-back-title" class="toolbar__btn" title="Back to title page">⌂</button>
+
+    <div class="toolbar__group">
+      <select id="chapter-select" class="chapter-select" title="Chapter"></select>
+    </div>
+
+    <div class="toolbar__spacer"></div>
+
+    <span id="page-counter" class="page-counter">Page 1 / 1</span>
+
+    <div class="toolbar__group toolbar__group--modes">
+      <button class="mode-btn" data-mode="vertical" title="Vertical / webtoon mode">↕</button>
+      <button class="mode-btn" data-mode="horizontal-ltr" title="Horizontal, left → right">→</button>
+      <!-- <button class="mode-btn" data-mode="horizontal-rtl" title="Horizontal, right → left (manga)">←</button> -->
+    </div>
+
+    <button id="btn-zoom" class="toolbar__btn" title="Zoom">⊕</button>
+    <button id="btn-fullscreen" class="toolbar__btn" title="Fullscreen">⛶</button>
+  </div>
+
+  <div id="zoom-lightbox" class="zoom-lightbox hidden">
+    <img id="zoom-lightbox-img" src="" alt="Zoomed page" />
+  </div>
+</section>
+
+<script type="module" src="./comic.js"></script>
+<script type="module" src="./reader.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
